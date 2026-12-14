@@ -181,7 +181,9 @@ let hayMas = true;
 let rellenos = 0;
 
 
-
+function nuevaPeliAFavoritos(){
+  console.log("Añadir nueva peli a favoritos");
+}
 
 </script>
 
@@ -193,10 +195,11 @@ let rellenos = 0;
   </header>
 
   <main>
-    <Pelicula v-for="(pelicula, indice) in Pelicula" :key="indice" :titulo="pelicula.Title"/>
+    <Pelicula v-for="(pelicula, indice) in Pelicula" :key="indice" :titulo="pelicula.Title" @on-anadir-a-favoritos="nuevaPeliAFavoritos"/>
   </main>
 
   <p>{{ mensajeFinal }}</p>
+
 
 
 </template>

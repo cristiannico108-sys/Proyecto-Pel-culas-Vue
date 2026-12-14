@@ -1,9 +1,18 @@
 <script setup>
-    defineProps(['titulo'])
+    const propiedades = defineProps(['titulo']);
+    const emit = defineEmits(['onAnadirAFavoritos']);
+
+    function nuevaPeliAFavoritos(){
+        console.log("Añadido a favoritos");
+        emit('onAnadirAFavoritos')
+    }
 </script>
 
 <template>
+    
     <h2>{{ titulo }}</h2>
+    <button @click="anadirFavs">Añadir a favoritos</button>
+
 </template>
 
 <style></style>
