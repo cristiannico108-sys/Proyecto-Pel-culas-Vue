@@ -2,7 +2,8 @@
 
 
 
-import {ref} from 'vue'
+import { ref } from 'vue'
+import Pelicula from './components/Pelicula.vue';
 
 const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 const URL_BASE = 'https://www.omdbapi.com/';
@@ -186,27 +187,16 @@ let rellenos = 0;
 
 <template>
 
-<header>
+  <header>
     <h1>Catálogo de Películas</h1>
     <p>Mostrando 0 de 0 resultados</p>
-</header>
-    
-<main >
+  </header>
 
-    <article class="tarjeta-pelicula" v-for="pelicula in listaPeliculas">
-        <img :src="item.Poster" :alt="item.Title">
-        <div>
-            <h2 id="titulo">{{ item.Title }}</h2>
-            <div id="detalles">
-                <p id="anio">{{ item.Year }}</p>
-                <span v-if="item.Type === "series"></span>
-            </div>
-        </div>
-    </article>
+  <main>
+    <Pelicula v-for="(pelicula, indice) in Pelicula" :key="indice" :titulo="pelicula.Title"/>
+  </main>
 
-</main>
-
-<p>{{mensajeFinal}}</p>
+  <p>{{ mensajeFinal }}</p>
 
 
 </template>
