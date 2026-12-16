@@ -182,7 +182,7 @@ let rellenos = 0;
 
 
 function nuevaPeliAFavoritos(){
-  console.log("Añadir nueva peli a favoritos");
+  console.log("Añadir "+Pelicula+" a favoritos");
 }
 
 </script>
@@ -195,7 +195,7 @@ function nuevaPeliAFavoritos(){
   </header>
 
   <main>
-    <Pelicula v-for="(pelicula, indice) in Pelicula" :key="indice" :titulo="pelicula.Title" @on-anadir-a-favoritos="nuevaPeliAFavoritos"/>
+    <Pelicula v-for="(pelicula, indice) in Pelicula" :key="indice" :titulo="pelicula.Title" :anio="pelicula.Year" @onAnadirAFavoritos="nuevaPeliAFavoritos"/>
   </main>
 
   <p>{{ mensajeFinal }}</p>

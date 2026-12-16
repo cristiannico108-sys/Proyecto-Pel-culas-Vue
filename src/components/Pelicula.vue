@@ -4,14 +4,14 @@
 
     function nuevaPeliAFavoritos(){
         console.log("Añadido a favoritos");
-        emit('onAnadirAFavoritos')
+        emit('onAnadirAFavoritos');
     }
 </script>
 
 <template>
     
     <h2>{{ titulo }}</h2>
-    <button @click="anadirFavs">Añadir a favoritos</button>
+    <button @click="nuevaPeliAFavoritos">Añadir a favoritos</button>
 
 </template>
 
